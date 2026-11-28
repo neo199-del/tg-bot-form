@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Остатки на точке</title>
+    <!-- Обязательный скрипт Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: var(--tg-theme-bg-color, #ffffff); color: var(--tg-theme-text-color, #000000); }
+        .field { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background-color: #2481cc; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Введите фактические остатки</h2>
+    
+    <div class="field">
+        <label>Молоко (л)</label>
+        <input type="number" step="0.1" id="milk" value="0">
+    </div>
+    <div class="field">
+        <label>Сливки (л)</label>
+        <input type="number" step="0.1" id="cream" value="0">
+    </div>
+    <div class="field">
+        <label>Кокос (л)</label>
+        <input type="number" step="0.1" id="coconut" value="0">
+    </div>
+    <div class="field">
+        <label>Миндаль (л)</label>
+        <input type="number" step="0.1" id="almond" value="0">
+    </div>
+    <div class="field">
+        <label>Банан (л)</label>
+        <input type="number" step="0.1" id="banana" value="0">
+    </div>
+    <div class="field">
+        <label>Фундук (л)</label>
+        <input type="number" step="0.1" id="hazelnut" value="0">
+    </div>
+    <div class="field">
+        <label>Безлактозное (л)</label>
+        <input type="number" step="0.1" id="lactose" value="0">
+    </div>
+    <div class="field">
+        <label>Взбитые сливки (шт)</label>
+        <input type="number" step="1" id="whip" value="0">
+    </div>
+
+    <button onclick="sendData()">Отправить данные</button>
+
+    <script>
+        // Инициализация Telegram Web App
+        Telegram.WebApp.ready();
+
+        function sendData() {
+            // Собираем данные
+            const data = {
+                milk: document.getElementById('milk').value,
+                cream: document.getElementById('cream').value,
+                coconut: document.getElementById('coconut').value,
+                almond: document.getElementById('almond').value,
+                banana: document.getElementById('banana').value,
+                hazelnut: document.getElementById('hazelnut').value,
+                lactose: document.getElementById('lactose').value,
+                whip: document.getElementById('whip').value
+            };
+
+            // Отправляем боту в виде JSON-строки
+            Telegram.WebApp.sendData(JSON.stringify(data));
+            
+            // Закрываем форму
+            Telegram.WebApp.close(); 
+        }
+    </script>
+</body>
+</html>
