@@ -53,7 +53,7 @@
     <button onclick="sendData()">Отправить данные</button>
 
     <script>
-        // Инициализация Telegram Web App
+        // Инициализация
         Telegram.WebApp.ready();
 
         function sendData() {
@@ -69,11 +69,20 @@
                 whip: document.getElementById('whip').value
             };
 
-            // Отправляем боту в виде JSON-строки
-            Telegram.WebApp.sendData(JSON.stringify(data));
-            
-            // Закрываем форму
-            Telegram.WebApp.close(); 
+            // 1. ПРИНУДИТЕЛЬНО проверяем, поддерживает ли телефон отправку
+            if (Telegram.WebApp.sendData) {
+                // Отправляем данные
+                Telegram.WebApp.sendData(JSON.stringify(data));
+                
+                // 2. Показываем сообщение, которое заблокирует экран на 1 секунду
+                Telegram.WebApp.showAlert("✅ Данные отправлены! Нажмите ОК.", function() {
+                    // 3. Закрываем только после нажатия ОК
+                    Telegram.WebApp.close();
+                });
+            } else {
+                // Если телефон не поддерживает, показываем ошибку
+                Telegram.WebApp.showAlert("❌ Ошибка: Ваша версия Telegram не поддерживает отправку данных.");
+            }
         }
     </script>
 </body>
