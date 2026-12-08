@@ -52,11 +52,12 @@
 
     <button onclick="sendData()">Отправить данные</button>
 
-    <script>
+        <script>
         // Инициализация
         Telegram.WebApp.ready();
 
         function sendData() {
+            // Собираем данные
             const data = {
                 milk: document.getElementById('milk').value,
                 cream: document.getElementById('cream').value,
@@ -66,29 +67,18 @@
                 hazelnut: document.getElementById('hazelnut').value,
                 lactose: document.getElementById('lactose').value,
                 whip: document.getElementById('whip').value
-    };
+            };
 
-    // Отправляем данные
-    Telegram.WebApp.sendData(JSON.stringify(data));
-    
-    // Принудительно закрываем форму с задержкой
-    setTimeout(function() {
-        Telegram.WebApp.close();
-    }, 500); // 500 миллисекунд
-}
-
-            // 1. ПРИНУДИТЕЛЬНО проверяем, поддерживает ли телефон отправку
+            // Проверяем, поддерживает ли клиент отправку
             if (Telegram.WebApp.sendData) {
                 // Отправляем данные
                 Telegram.WebApp.sendData(JSON.stringify(data));
                 
-                // 2. Показываем сообщение, которое заблокирует экран на 1 секунду
+                // Показываем сообщение, чтобы Telegram успел обработать данные
                 Telegram.WebApp.showAlert("✅ Данные отправлены! Нажмите ОК.", function() {
-                    // 3. Закрываем только после нажатия ОК
                     Telegram.WebApp.close();
                 });
             } else {
-                // Если телефон не поддерживает, показываем ошибку
                 Telegram.WebApp.showAlert("❌ Ошибка: Ваша версия Telegram не поддерживает отправку данных.");
             }
         }
